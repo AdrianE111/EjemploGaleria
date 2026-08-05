@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo · starter</title>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   Tu galería arranca SIN estilo. Vas a agregar CSS por capas,
+   una por ronda. Pedile a la IA solo la capa de cada ronda y
+   pegala acá abajo. Al final: Lighthouse, meta A11y ≥ 90.
+
+   Ronda 1 · la caja  → box-sizing, padding, borde, aire
+   Ronda 2 · Flexbox  → el nav en una fila (1D)
+   Ronda 3 · Grid     → la galería en cuadrícula responsiva (2D)
+   Ronda 4 · el ojo   → jerarquía tipográfica, color, contraste
+   ═══════════════════════════════════════════════════════════ */
+
+/* --- Ronda 1: la caja y el aire --- */
+
+* {
+  box-sizing: border-box; /* Hace que el ancho y alto incluyan borde y padding, evitando desbordes. */
+}
+body {
+  font-family: system-ui, sans-serif; /* Usa una tipografía de sistema para una apariencia limpia y nativa. */
+  margin: 0; /* Elimina el margen por defecto del navegador para que el contenido arranque bien. */
+  background: #f4f5f7; /* Define un fondo claro y suave para toda la página. */
+  color: #1f2430; /* Establece el color principal del texto para mejorar la legibilidad. */
+  padding: 22px; /* Agrega aire alrededor del contenido para que no quede pegado al borde. */
+}
+ul {
+  list-style: none; /* Quita los marcadores de las listas para que se vean como un bloque limpio. */
+  padding: 0; /* Elimina el relleno por defecto que trae la lista. */
+  margin: 0; /* Quita el margen por defecto para alinear la galería mejor. */
+}
+a {
+  text-decoration: none; /* Elimina el subrayado de los enlaces para mantener una apariencia más pulcra. */
+  color: inherit; /* Hereda el color del texto del contenedor en vez de usar el azul por defecto. */
+}
+.card {
+  background: #ffffff; /* Da fondo blanco a cada tarjeta para diferenciarla del fondo general. */
+  border: 1px solid #e3e6ea; /* Agrega un borde suave para que cada card respire y se separe. */
+  border-radius: 14px; /* Redondea las esquinas para dar una apariencia más moderna. */
+  padding: 18px; /* Genera espacio interno para que el contenido no se pegue al borde. */
+  margin-bottom: 14px; /* Deja un espacio entre tarjetas cuando la galería no está en grid. */
+}
+.thumb {
+  height: 88px; /* Fija una altura para el espacio de la imagen o preview. */
+  border-radius: 10px; /* Redondea las esquinas del bloque visual de la tarjeta. */
+  background: #e9ecf1; /* Coloca un fondo gris claro como placeholder visual de la miniatura. */
+  margin-bottom: 12px; /* Separa la miniatura del texto debajo de ella. */
+}
+.site-foot {
+  color: #8a94a3; /* Da un color tenue al pie de página para que no compita con el contenido principal. */
+  font-size: 13px; /* Ajusta el tamaño para que el footer se vea secundario y elegante. */
+  margin-top: 20px; /* Separa el footer del contenido principal con un poco de aire. */
+}
+
+/* --- Ronda 2: Flexbox (nav) --- */
+
+.nav {
+  display: flex; /* Convierte el nav en un contenedor flexible para alinear sus elementos en una sola fila. */
+  justify-content: space-between; /* Distribuye el logo y los enlaces con espacio entre ambos extremos. */
+  align-items: center; /* Alinea verticalmente todo el contenido del nav en el centro. */
+  margin-bottom: 20px; /* Separa el nav del contenido principal con un margen inferior. */
+  background: #ffffff; /* Da fondo blanco al nav para que resalte sobre el fondo claro de la página. */
+  border: 1px solid #e3e6ea; /* Agrega un borde suave alrededor del nav para definir su caja. */
+  border-radius: 14px; /* Redondea las esquinas del nav para mantener el mismo estilo visual que las cards. */
+  padding: 14px 18px; /* Añade aire interno para que el contenido no quede pegado al borde. */
+}
+
+.nav-links {
+  display: flex; /* Coloca los enlaces del menú en una fila horizontal. */
+  gap: 14px; /* Agrega separación entre cada enlace para mejorar la legibilidad. */
+}
+
+.logo {
+  font-weight: bold; /* Hace más grueso el texto del logo para darle jerarquía visual. */
+  font-size: 18px; /* Define un tamaño de texto visible y consistente con el encabezado. */
+  color: #1f2430; /* Establece el color oscuro del logo para que combine bien con el fondo claro. */
+}
+
+.nav a {
+  color: #1f2430; /* Da un color oscuro a los enlaces del nav para que se lean bien. */
+  font-weight: 500; /* Hace el texto un poco más marcado sin competir con el logo. */
+  transition: color 0.3s; /* Añade una transición suave cuando el enlace cambia de color al pasar el mouse. */
+}
+
+/* --- Ronda 3: Grid (galería) --- */
+
+.galeria {
+  display: grid; /* Convierte la lista en un grid para ubicar las cards en columnas. */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Crea columnas automáticas que se adaptan al ancho disponible y nunca bajan de 200px. */
+  gap: 1rem; /* Agrega espacio uniforme entre las tarjetas para que la grilla respire. */
+  padding: 0; /* Quita el relleno por defecto de la lista para que el grid no tenga aire extra. */
+  margin: 0; /* Elimina el margen por defecto para que la galería quede alineada con el contenido. */
+}
+
+/* --- Ronda 4: el ojo (color + tipografía) --- */
+
+h1 {
+  font-size: 34px; /* Aumenta el tamaño del título principal para darle mayor jerarquía visual. */
+  line-height: 1.1; /* Ajusta la altura de línea para que el encabezado se lea más cómodo. */
+  letter-spacing: -0.02em; /* Reduce un poco el espacio entre letras para que el título se vea más compacto. */
+  margin: 0 0 4px; /* Deja un pequeño margen inferior para separar el h1 de la intro. */
+}
+.intro {
+  color: #6b7280; /* Usa un gris medio para que la introducción se vea como texto secundario. */
+  font-size: 16px; /* Da un tamaño legible pero un poco más pequeño que el título principal. */
+  margin: 0 0 22px; /* Genera aire debajo de la intro para separar la galería. */
+}
+.card h2 {
+  font-size: 18px; /* Establece un tamaño de título de tarjeta visible pero no dominante. */
+  margin: 0 0 6px; /* Separa el nombre de la tarjeta de su descripción. */
+}
+.card p {
+  font-size: 14px; /* Reduce el texto de descripción para reforzar la jerarquía visual. */
+  color: #6b7280; /* Usa un gris tenue para que el texto descriptivo se vea secundario. */
+  line-height: 1.45; /* Mejora la legibilidad del párrafo con un interlineado cómodo. */
+  margin: 0 0 12px; /* Deja espacio antes de la etiqueta para cerrar visualmente la tarjeta. */
+}
+.tag {
+  display: inline-block; /* Hace que la etiqueta se comporte como un elemento en línea con caja propia. */
+  font-size: 13px; /* Ajusta el tamaño para que la etiqueta parezca un detalle compacto. */
+  font-weight: 700; /* Hace la etiqueta más visible y destacada. */
+  color: #4f46e5; /* Usa un color de acento oscuro para mantener la coherencia visual. */
+  background: #eef0ff; /* Aplica un fondo claro del mismo tono para resaltar la etiqueta. */
+  padding: 4px 11px; /* Da aire interno a la etiqueta para que no se vea apretada. */
+  border-radius: 999px; /* Redondea la etiqueta para que tenga forma de pill. */
+}
+.thumb {
+  background: linear-gradient(135deg, #c7d2fe, #a7f3d0); /* Crea un fondo degradado suave para distinguir la miniatura de la tarjeta. */
+}
+.logo {
+  color: #4f46e5; /* Da al logo el mismo color de acento para reforzar la identidad visual. */
+}
+.card {
+  transition: transform 0.15s, box-shadow 0.2s; /* Añade una transición suave para que el hover se sienta más pulido. */
+}
+.card:hover {
+  transform: translateY(-3px); /* Levanta la tarjeta ligeramente al pasar el mouse para dar sensación de interacción. */
+  box-shadow: 0 12px 26px rgba(31, 36, 48, 0.12); /* Agrega una sombra suave para destacar la tarjeta al hacer hover. */
+}
+
+
+
+
+
+
+
+
+</style>
+</head>
+<body>
+
+  <header class="site-head">
+    <nav class="nav">
+      <span class="logo">&#9672; Catálogo</span>
+      <ul class="nav-links">
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Productos</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Nuestros productos</h1>
+    <p class="intro">Seis piezas seleccionadas para la clase de hoy.</p>
+
+    <div id="galeria" class="galeria"></div>
+  </main>
+
+  <footer class="site-foot">&copy; 2026 · Catálogo · Programación Web · URL</footer>
+
+  <script>
+    async function cargarProductos() {
+      const cont = document.querySelector('#galeria');
+      if (!cont) return;
+
+      cont.innerHTML = '<li class="card"><p>Cargando productos...</p></li>';
+
+      try {
+        const res = await fetch('https://fakestoreapi.com/products');
+        if (!res.ok) throw new Error('Respuesta de la API no válida');
+        const productos = await res.json();
+
+        cont.innerHTML = '';
+
+        productos.forEach((p) => {
+          const item = document.createElement('li');
+          item.className = 'card';
+          item.innerHTML = `
+            <div class="thumb" style="background-image:url(${p.image}); background-size:cover; background-position:center;"></div>
+            <h2>${p.title}</h2>
+            <p>${p.description.slice(0, 80)}...</p>
+            <span class="tag">$${p.price}</span>
+          `;
+          cont.appendChild(item);
+        });
+      } catch (error) {
+        cont.innerHTML = '<li class="card"><p>No se pudo cargar la galería. Intenta de nuevo más tarde.</p></li>';
+        console.error(error);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      cargarProductos();
+    });
+
+    async function cargarProductos() {
+      const cont = document.querySelector('#galeria');
+      if (!cont) return;
+
+      cont.innerHTML = '<div class="card"><p>Cargando productos...</p></div>';
+
+      try {
+        const res = await fetch('https://fakestoreapi.com/products');
+        if (!res.ok) throw new Error('Respuesta de la API no válida');
+        const productos = await res.json();
+
+        cont.innerHTML = '';
+
+        productos.forEach((p) => {
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.innerHTML = `
+            <div class="thumb" style="background-image:url(${p.image}); background-size:cover; background-position:center;"></div>
+            <h2>${p.title}</h2>
+            <p class="category">${p.category}</p>
+            <span class="tag">$${p.price}</span>
+          `;
+          cont.appendChild(card);
+        });
+      } catch (error) {
+        cont.innerHTML = '<div class="card"><p>No se pudo cargar la galería. Intenta de nuevo más tarde.</p></div>';
+        console.error(error);
+      }
+    }
+  </script>
+
+</body>
+</html>
