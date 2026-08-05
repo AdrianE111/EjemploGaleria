@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa de Historias · La landing del equipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#080D18;--ink2:#0E1626;--line:#233049;--line2:#2E3E5C;
+  --gold:#F0C049;--gold2:#E0A030;--sky:#7F9FE0;--mist:#AFC0E0;
+  --white:#F7FAFF;--cyan:#5FD3E0;--green:#7FD9A0;--red:#F09080;--violet:#8B7FE8;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;background:var(--ink);color:var(--mist);
+  font-family:'Inter',system-ui,sans-serif;
+  padding:44px 40px 60px;line-height:1.45;
+}
+.wrap{max-width:1260px;margin:0 auto;}
+
+/* encabezado */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.eyebrow .ln{width:40px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);}
+h1{font-family:'Space Grotesk',sans-serif;color:var(--white);font-weight:700;font-size:44px;letter-spacing:-.02em;margin:0 0 10px;line-height:1.02;}
+h1 .grad{background:linear-gradient(120deg,var(--gold) 15%,var(--cyan) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.sub{font-size:20px;color:var(--mist);max-width:70ch;margin:0 0 6px;}
+.sub b{color:var(--white);font-weight:600;}
+
+/* nota de cómo se lee */
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0 30px;}
+.lg{flex:1;min-width:240px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:13px 17px;font-size:15px;color:#8FA6C4;}
+.lg b{color:var(--white);font-weight:600;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:4px;color:var(--cyan);}
+
+/* mapa */
+.map{border:1px solid var(--line);border-radius:20px;padding:22px 22px 26px;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);}
+.maplabel{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5C7196;margin-bottom:12px;}
+
+/* backbone: el recorrido del visitante */
+.backbone{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px;}
+.step{position:relative;background:rgba(95,211,224,.08);border:1px solid rgba(95,211,224,.3);border-radius:12px;padding:13px 16px;text-align:center;}
+.step .sn{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);letter-spacing:.06em;}
+.step .st{font-size:17px;color:var(--white);font-weight:600;margin-top:3px;}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:#3E5170;font-size:18px;z-index:2;}
+
+/* historias */
+.stories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.card{background:var(--ink2);border:1px solid var(--line2);border-radius:14px;padding:16px 17px;display:flex;flex-direction:column;gap:9px;}
+.card .badge{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.04em;}
+.card .badge i{width:9px;height:9px;border-radius:50%;background:var(--gold);}
+.card h3{font-family:'Space Grotesk',sans-serif;color:var(--white);font-size:19px;font-weight:600;margin:0;line-height:1.1;}
+.card .story{font-size:15.5px;color:var(--mist);line-height:1.4;}
+.card .story b{color:var(--cyan);font-weight:600;}
+.card .done{margin-top:2px;}
+.card .done .dl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5C7196;margin-bottom:5px;}
+.card .done ul{margin:0;padding-left:16px;font-size:14px;color:#8FA6C4;line-height:1.4;}
+.card .owner{margin-top:auto;padding-top:11px;border-top:1px dashed var(--line2);font-size:14px;color:#7089A8;display:flex;align-items:center;gap:8px;}
+.card .owner b{color:var(--gold2);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;}
+.card .owner .blank{flex:1;border-bottom:1px solid var(--line2);height:14px;}
+
+/* base / cimiento */
+.foundation{margin-top:14px;background:linear-gradient(120deg,rgba(240,192,73,.08),rgba(240,192,73,.02));border:1px solid rgba(240,192,73,.3);border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;}
+.foundation .badge{color:var(--gold);}
+.foundation .badge i{background:var(--gold);}
+.foundation .fbody h3{font-family:'Space Grotesk',sans-serif;color:var(--white);font-size:19px;font-weight:600;margin:0 0 3px;}
+.foundation .fbody .story{font-size:15.5px;color:var(--mist);}
+.foundation .fbody .story b{color:var(--gold2);font-weight:600;}
+.foundation .fmeta{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(240,192,73,.4);border-radius:999px;padding:6px 13px;white-space:nowrap;}
+.foundation .owner{font-size:14px;color:#7089A8;display:flex;align-items:center;gap:8px;min-width:190px;}
+.foundation .owner b{color:var(--gold2);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;}
+.foundation .owner .blank{flex:1;border-bottom:1px solid rgba(240,192,73,.35);height:14px;}
+
+/* pie */
+.foot{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
+.rule{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--gold);}
+.credit{font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A5F82;}
+
+@media (max-width:1080px){
+  .backbone,.stories{grid-template-columns:repeat(2,1fr);}
+  .step:nth-child(2)::after{content:"";}
+  .foundation{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow"><span class="ln"></span>Clase 8 · Mini-proyecto en equipo</div>
+  <h1>Mapa de <span class="grad">Historias de Usuario</span></h1>
+  <p class="sub"><b>La landing del equipo.</b> Estas son las 5 historias que hay que construir — de 0, sin plantilla. Entre los 5 deciden quién toma cuál y la sacan por Pull Request.</p>
+
+  <div class="legend">
+    <div class="lg"><b>Arriba: el recorrido</b>Los pasos que hace quien visita la página, de izquierda a derecha. Es el hilo de la experiencia.</div>
+    <div class="lg"><b>Abajo: las historias</b>Cada tarjeta es un pedazo que hay que construir para que ese paso funcione. Una historia = una persona.</div>
+    <div class="lg"><b>La regla</b>1 historia = 1 rama = 1 Pull Request. Nadie toca <span style="font-family:'JetBrains Mono',monospace;color:var(--mist)">main</span> directo: proponés, te revisan, entra.</div>
+  </div>
+
+  <div class="map">
+    <div class="maplabel">// recorrido del visitante  →  qué construir para cada paso</div>
+
+    <!-- backbone: el recorrido -->
+    <div class="backbone">
+      <div class="step"><div class="sn">paso 1</div><div class="st">Llego y me ubico</div></div>
+      <div class="step"><div class="sn">paso 2</div><div class="st">Conozco al equipo</div></div>
+      <div class="step"><div class="sn">paso 3</div><div class="st">Veo qué hacen</div></div>
+      <div class="step"><div class="sn">paso 4</div><div class="st">Me conecto</div></div>
+    </div>
+
+    <!-- historias -->
+    <div class="stories">
+
+      <div class="card">
+        <div class="badge"><i></i>HU-1 · Encabezado</div>
+        <h3>La portada del equipo</h3>
+        <div class="story"><b>Como</b> visitante, <b>quiero</b> ver de una el nombre y el lema del equipo, <b>para</b> saber en segundos quiénes son.</div>
+        <div class="done">
+          <div class="dl">Listo cuando</div>
+          <ul><li>se ve al abrir, sin scroll</li><li>nombre grande + una frase de lema</li></ul>
+        </div>
+        <div class="owner"><b>Dueño</b><span class="blank"></span></div>
+      </div>
+
+      <div class="card">
+        <div class="badge"><i></i>HU-2 · Integrantes</div>
+        <h3>Las tarjetas del equipo</h3>
+        <div class="story"><b>Como</b> visitante, <b>quiero</b> ver a cada integrante con foto, nombre y rol, <b>para</b> conocer al equipo.</div>
+        <div class="done">
+          <div class="dl">Listo cuando</div>
+          <ul><li>una tarjeta por persona (las 5)</li><li>foto + nombre + rol, en grilla</li></ul>
+        </div>
+        <div class="owner"><b>Dueño</b><span class="blank"></span></div>
+      </div>
+
+      <div class="card">
+        <div class="badge"><i></i>HU-3 · Qué hacemos</div>
+        <h3>Nuestro proyecto</h3>
+        <div class="story"><b>Como</b> visitante, <b>quiero</b> ver qué construye el equipo y con qué tecnologías, <b>para</b> entender a qué se dedican.</div>
+        <div class="done">
+          <div class="dl">Listo cuando</div>
+          <ul><li>título + descripción corta</li><li>lista de tecnologías (etiquetas)</li></ul>
+        </div>
+        <div class="owner"><b>Dueño</b><span class="blank"></span></div>
+      </div>
+
+      <div class="card">
+        <div class="badge"><i></i>HU-4 · Contacto</div>
+        <h3>El pie de página</h3>
+        <div class="story"><b>Como</b> visitante, <b>quiero</b> encontrar los links del equipo (GitHub, correo), <b>para</b> poder contactarlos.</div>
+        <div class="done">
+          <div class="dl">Listo cuando</div>
+          <ul><li>pie de página con enlaces</li><li>los links abren de verdad</li></ul>
+        </div>
+        <div class="owner"><b>Dueño</b><span class="blank"></span></div>
+      </div>
+
+    </div>
+
+    <!-- base transversal -->
+    <div class="foundation">
+      <div>
+        <div class="badge"><i></i>HU-5 · Base</div>
+      </div>
+      <div class="fbody">
+        <h3>Estilo y diseño adaptable — la base que sostiene todo</h3>
+        <div class="story"><b>Como</b> visitante, <b>quiero</b> que la página se vea bien en compu y en el celular, <b>para</b> navegarla desde donde sea. &nbsp;<span style="color:#7089A8">Listo cuando: paleta y tipografía consistentes · se adapta a pantalla chica sin romperse.</span></div>
+      </div>
+      <div class="fmeta">transversal</div>
+      <div class="owner"><b>Dueño</b><span class="blank"></span></div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <div class="rule">// deciden entre los 5 · una historia cada uno · una persona es además la responsable del repo</div>
+    <div class="credit">Programación Web · URL · Clase 8</div>
+  </div>
+
+</div>
+</body>
+</html>
